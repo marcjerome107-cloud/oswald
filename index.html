@@ -118,6 +118,9 @@ tbody tr:last-child td{border-bottom:0}
 .field input:hover,.field select:hover{background:#fff}
 .field input:focus,.field select:focus{background:#fff;border-color:#a78bfa;box-shadow:0 0 0 4px rgba(124,58,237,.12)}
 .field input[type=checkbox]{width:auto}
+.due{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line2)}.due .dname{flex:1;min-width:0}.due b{font-size:13px}.due .dname .sub{display:block;margin:2px 0 0}.due .btn,.found .btn{padding:7px 10px;font-size:12px;white-space:nowrap}
+.found{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#f5f3ff;border-radius:12px;padding:9px 12px;margin:6px 0 10px;font-size:12px}
+#moreDue summary{cursor:pointer;padding:14px 0 4px;font-weight:600;font-size:13px;color:var(--blue)}.dhead{margin-top:12px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .dedrow{display:flex;gap:8px;align-items:center;margin-bottom:8px}.field .dedrow .dedname{flex:1;min-width:0}.field .dedrow .dedamt{width:120px;flex:none}.dedrow .close{flex:none}
 .full{grid-column:1/-1}
 #coinresults{margin-top:8px;overflow:hidden;border-radius:14px;border:1px solid var(--line2)}
@@ -313,7 +316,7 @@ tbody tr:last-child td{border-bottom:0}
       <div class="sectionhead">
         <div>
           <h2>Coming Up</h2>
-          <div class="sub">Bills, payments and paydays</div>
+          <div class="sub">What to cover before your next payday</div>
         </div>
         <button class="btn" onclick="openBill()">+ Add bill</button>
       </div>
@@ -551,7 +554,7 @@ tbody tr:last-child td{border-bottom:0}
 </section>
 </main></div>
 
-<div class="modal" id="txModal"><div class="modalbox"><div class="mhead"><h2 id="txTitle">Add transaction</h2><button class="close" data-close="txModal">×</button></div><form id="txform" class="formgrid"><input id="tid" type="hidden"><div class="field"><label>Date</label><input id="tdate" type="date" required></div><div class="field"><label>Type</label><select id="ttype"><option>Expense</option><option>Income</option></select></div><div class="field full"><label>Description</label><input id="tdesc" required></div><div class="field"><label>Category</label><input id="tcat" required placeholder="Food" list="catList" autocomplete="off"><datalist id="catList"></datalist></div><div class="field"><label>Amount</label><input id="tamt" type="number" step=".01" min="0" required></div><button type="button" class="btn" data-close="txModal">Cancel</button><button class="btn primary">Save</button></form></div></div>
+<div class="modal" id="txModal"><div class="modalbox"><div class="mhead"><h2 id="txTitle">Add transaction</h2><button class="close" data-close="txModal">×</button></div><form id="txform" class="formgrid"><input id="tid" type="hidden"><div class="field"><label>Date</label><input id="tdate" type="date" required></div><div class="field"><label>Type</label><select id="ttype"><option>Expense</option><option>Income</option></select></div><div class="field full"><label>Description</label><input id="tdesc" required></div><div class="field"><label>Category</label><input id="tcat" required placeholder="Food" list="catList" autocomplete="off"><datalist id="catList"></datalist></div><div class="field"><label>Amount</label><input id="tamt" type="number" step=".01" min="0" required></div><div class="field full" id="tpayBox"><label>Pays a bill or debt?</label><select id="tpay"></select><div class="sub" id="tpayNote"></div></div><button type="button" class="btn" data-close="txModal">Cancel</button><button class="btn primary">Save</button></form></div></div>
 <div class="modal" id="holdModal"><div class="modalbox"><div class="mhead"><h2 id="holdTitle">Add investment</h2><button class="close" data-close="holdModal">×</button></div><form id="holdform" class="formgrid"><input id="hindex" type="hidden"><div class="field full"><label>Type</label><select id="hkind"><option value="crypto">Crypto</option><option value="stock">Stock / ETF</option></select></div><div class="field"><label>Ticker</label><input id="hsymbol" required placeholder="HBAR"></div><div class="field"><label>Name</label><input id="hname" placeholder="Hedera"></div><div class="field"><label>Quantity</label><input id="hqty" type="number" step="any" min="0" required></div><div class="field"><label>Average cost</label><input id="havg" type="number" step="any" min="0" required></div><div class="field full"><label id="hsearchlbl">Search CoinGecko</label>
 <input id="hcoinsearch" placeholder="Search HBAR, Bitcoin, QNT...">
 <input id="hcoin" type="hidden">
@@ -605,7 +608,7 @@ tbody tr:last-child td{border-bottom:0}
   </div>
 </div>
 <div class="modal" id="billModal"><div class="modalbox"><div class="mhead"><h2 id="billTitle">Add bill</h2><button class="close" data-close="billModal">×</button></div><form id="billForm" class="formgrid"><input id="billIdx" type="hidden"><div class="field full"><label>Bill name</label><input id="billName" required placeholder="Rent"></div><div class="field"><label>Amount</label><input id="billAmt" type="number" step=".01" min="0" required></div><div class="field"><label>Due date</label><input id="billDate" type="date" required></div><div class="field"><label>Repeats</label><select id="billRepeat"><option value="weekly">Every week</option><option value="biweekly">Every 2 weeks</option><option value="monthly" selected>Every month</option><option value="bimonthly">Every 2 months</option><option value="quarterly">Every 3 months</option><option value="semiannual">Every 6 months</option><option value="yearly">Every year</option><option value="once">Just once</option></select></div><div class="field"><label>Budget category</label><select id="billCat"></select></div><div class="full" style="display:flex;gap:10px"><button type="button" class="btn red" id="billDel" style="display:none;margin-right:auto">Delete</button><button type="button" class="btn" data-close="billModal">Cancel</button><button class="btn primary">Save</button></div></form></div></div>
-<div class="modal" id="payModal"><div class="modalbox"><div class="mhead"><h2 id="payTitle">Record payment</h2><button class="close" data-close="payModal">×</button></div><form id="payForm" class="formgrid"><div class="field"><label>Amount paid</label><input id="payAmt" type="number" step=".01" min="0.01" required></div><div class="field"><label>Date paid</label><input id="payDate" type="date" required></div><div class="full sub" id="payNote" style="margin:0"></div><div class="full" style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn" data-close="payModal">Cancel</button><button class="btn primary">Save payment</button></div></form></div></div>
+<div class="modal" id="payModal"><div class="modalbox"><div class="mhead"><h2 id="payTitle">Record payment</h2><button class="close" data-close="payModal">×</button></div><form id="payForm" class="formgrid"><div class="field full"><label>How</label><select id="payHow"></select></div><div class="field" id="payAmtBox"><label>Amount paid</label><input id="payAmt" type="number" step=".01" min="0.01" required></div><div class="field" id="payDateBox"><label>Date paid</label><input id="payDate" type="date" required></div><div class="full sub" id="payNote" style="margin:0"></div><div class="full" style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn" data-close="payModal">Cancel</button><button class="btn primary">Save payment</button></div></form></div></div>
 <div class="modal" id="paycheckModal"><div class="modalbox"><div class="mhead"><h2>Add paycheck</h2><button class="close" data-close="paycheckModal">×</button></div><form id="paycheckForm" class="formgrid"><div class="field full"><label>Pay date</label><input id="pcDate" type="date" required></div><div class="field full"><label>Take-home pay (what hit your account)</label><input id="pcNet" type="number" step=".01" min="0" required></div><div class="full sub" style="margin:0">That's all you need. The boxes below are optional, for tracking what came out of your check.</div><div class="field"><label>Gross pay (before taxes)</label><input id="pcGross" type="number" step=".01" min="0" placeholder="Optional"></div><div class="field"><label>Taxes withheld</label><input id="pcTax" type="number" step=".01" min="0" placeholder="Optional"></div><div class="field full"><label>Deductions</label><div id="pcDedList"></div><datalist id="dedNames"><option value="401(k)"><option value="Health insurance"><option value="Dental insurance"><option value="Vision insurance"><option value="HSA"><option value="Life insurance"><option value="Union dues"></datalist><button type="button" class="btn" id="pcAddDed">+ Add deduction</button><div class="sub" id="pcDedTotal"></div></div><div class="field full"><label style="display:flex;gap:8px;align-items:center;font-size:12px"><input id="pcTx" type="checkbox" style="width:auto" checked> Also record take-home pay as income</label></div><div class="full" style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn" data-close="paycheckModal">Cancel</button><button class="btn primary">Save paycheck</button></div></form></div></div>
 <script>
 const KEY='financeOS_light_v1',OLD='financeOS_complete_v1',MAP={HBAR:'hedera-hashgraph',QNT:'quant-network',ATOM:'cosmos',CSPR:'casper-network',PLUME:'plume',BTC:'bitcoin',ETH:'ethereum',SOL:'solana',XRP:'ripple',ADA:'cardano',AVAX:'avalanche-2',LINK:'chainlink',ALGO:'algorand',HNT:'helium',ONDO:'ondo-finance'};
@@ -619,17 +622,18 @@ function normalize(o){
   let next=Date.now();
   const ids=a=>{const used=new Set();a.forEach(x=>{let id=Number(x.id);if(!Number.isFinite(id)||!id||used.has(id))id=++next;used.add(id);x.id=id});return a};
   ['holdings','chat'].forEach(k=>o[k]=list(o[k]));
-  ['transactions','debts','goals','paychecks','bills','plans','docs'].forEach(k=>o[k]=ids(list(o[k])));
+  ['transactions','debts','goals','paychecks','bills','plans','docs','marks'].forEach(k=>o[k]=ids(list(o[k])));
   o.snap=Array.isArray(o.snap)?o.snap.filter(p=>Array.isArray(p)&&Number.isFinite(p[0])&&Number.isFinite(p[1])):[];
   ['budgets','billPaid'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});
   Object.keys(o.budgets).forEach(k=>o.budgets[k]=num(o.budgets[k]));
   o.cashStart=num(o.cashStart);
   o.holdings.forEach(h=>{h.symbol=str(h.symbol,'?').toUpperCase();h.name=str(h.name,h.symbol);['qty','avg','price','change'].forEach(k=>h[k]=num(h[k]))});
   o.transactions.forEach(t=>{t.amount=Math.abs(num(t.amount));t.type=t.type==='Income'?'Income':'Expense';t.desc=str(t.desc,t.type);t.cat=str(t.cat,'Other');if(!isDate(t.date))t.date=today});
-  o.debts.forEach(x=>{x.name=str(x.name,'Debt');['balance','apr','min'].forEach(k=>x[k]=num(x[k]));x.due=isDate(x.due)?x.due:'';x.dueDay=x.due?Math.min(31,Math.max(1,Math.round(num(x.dueDay))||Number(x.due.slice(8)))):0});
+  o.debts.forEach(x=>{x.name=str(x.name,'Debt');['balance','apr','min'].forEach(k=>x[k]=num(x[k]));x.due=isDate(x.due)?x.due:'';x.paidThrough=isDate(x.paidThrough)?x.paidThrough:'';x.dueDay=x.due?Math.min(31,Math.max(1,Math.round(num(x.dueDay))||Number(x.due.slice(8)))):0});
   o.goals.forEach(x=>{x.name=str(x.name,'Goal');x.target=num(x.target);x.saved=num(x.saved)});
   o.bills.forEach(b=>{b.name=str(b.name,'Bill');b.cat=str(b.cat,'Other');b.amount=num(b.amount);b.day=Math.min(31,Math.max(1,Math.round(num(b.day))||1));b.freq=str(b.freq,b.once===true?'once':'monthly');b.once=b.freq==='once'});
   o.paychecks.forEach(p=>{['gross','taxes','ded','net'].forEach(k=>p[k]=num(p[k]));if(!isDate(p.date))p.date=today;p.deductions=list(p.deductions).map(x=>({name:str(x.name,'Deduction'),amount:num(x.amount)}))});
+  o.marks.forEach(m=>{m.name=str(m.name,'Bill');m.amount=num(m.amount);if(!isDate(m.date))m.date=today;m.key=str(m.key);m.prev=str(m.prev)});
   o.plans.forEach(p=>{p.name=str(p.name,'Plan');p.budget=num(p.budget);p.saved=num(p.saved);p.items=ids(list(p.items));p.items.forEach(i=>i.cost=num(i.cost));p.todos=ids(list(p.todos))});
   return o;
 }
@@ -719,17 +723,7 @@ function renderPay(){
   $('#payYTD').textContent=money(d.paychecks.filter(p=>(p.date||'').startsWith(yr)).reduce((a,p)=>a+p.net,0));
   const rows=[...d.paychecks].sort((a,b)=>b.date.localeCompare(a.date));
   $('#paycheckBody').innerHTML=rows.length?rows.map(p=>`<tr><td style="white-space:nowrap">${p.date}</td><td>${money(p.gross)}</td><td>${money(p.taxes)}</td><td>${money(p.ded)}${(p.deductions||[]).map(x=>`<div class="sub" style="margin:2px 0 0;white-space:nowrap">${esc(x.name)} ${money(x.amount)}</div>`).join('')}</td><td class="green"><b>${money(p.net)}</b></td><td><button class="btn red" onclick="delPaycheck(${p.id})">Delete</button></td></tr>`).join(''):'<tr><td colspan="6" class="sub">No paychecks recorded yet.</td></tr>';
-  const row=(t,dt,go)=>({dt,html:`<div class="link" onclick="${go}" style="display:flex;justify-content:space-between;gap:10px;padding:12px 8px;border-bottom:1px solid #f0f2f5"><span><b style="font-size:12px">${t}</b><span class="sub" style="display:block">${fmtDate(dt)}</span></span><span class="sub ${daysUntil(dt)<0?'redtxt':''}">${dueText(dt)}</span></div>`});
-  const ev=up.map(dt=>row('Payday',dt,"show('paychecks')"));
-  d.bills.forEach(b=>{const dt=billDue(b);if(dt&&daysUntil(dt)<=30)ev.push(row(esc(b.name)+' · '+money(b.amount),dt,"show('budget')"))});
-  debtDues().forEach(x=>{if(daysUntil(x.dt)<=30)ev.push(row(esc(x.name)+' · '+money(x.amount),x.dt,"show('debt')"))});
-  d.docs.forEach(x=>{if(!x.due||x.done)return;const dt=new Date(x.due+'T12:00:00');if(daysUntil(dt)<=30)ev.push(row('📄 '+esc(x.title||x.name)+(x.amount!=null?' · '+money(x.amount):''),dt,`show('vault');openDoc(${x.id})`))});
-  d.plans.forEach(p=>{if(!p.start)return;const dt=new Date(p.start+'T12:00:00'),t=PLAN_TYPES.find(q=>q.n===p.type)||PLAN_TYPES[4];if(daysUntil(dt)>=0&&daysUntil(dt)<=60)ev.push(row(t.i+' '+esc(p.name)+' begins',dt,`show('plans');openPlan(${p.id})`))});
-  ev.sort((a,b)=>a.dt-b.dt);
-  const items=ev.map(e=>e.html);
-  const open=d.debts.filter(x=>x.balance>0&&!x.due&&!debtBill(x)),mins=open.reduce((a,b)=>a+b.min,0);
-  if(mins)items.push(`<div class="link" onclick="show('debt')" style="display:flex;justify-content:space-between;padding:12px 8px"><span><b style="font-size:12px">Debt minimums</b><span class="sub" style="display:block">${open.length} account(s) with no due date yet. Add one under Debt.</span></span><b>${money(mins)}</b></div>`);
-  $('#comingUp').innerHTML=items.length?items.join(''):'<div class="sub">No upcoming activity yet.</div>';
+
 }
 function openPaySchedule(){
   $('#payFreq').value=(d.paySchedule&&d.paySchedule.frequency)||'biweekly';
@@ -787,16 +781,37 @@ $$('[data-close]').forEach(x=>x.onclick=()=>modal(x.dataset.close,false));
 function openTx(id){$('#txform').reset();$('#tid').value=id==null?'':id;catTouched=false;$('#catList').innerHTML=categories().map(c=>`<option value="${esc(c)}">`).join('');
 if(id!=null){let x=d.transactions.find(t=>t.id===id);if(!x)return;$('#txTitle').textContent='Edit transaction';$('#tdate').value=x.date;$('#ttype').value=x.type;$('#tdesc').value=x.desc;$('#tcat').value=x.cat;$('#tamt').value=x.amount}
 else{$('#txTitle').textContent='Add transaction';$('#tdate').value=localISO(new Date())}
-modal('txModal')}window.openTx=openTx;$('#quickTx').onclick=()=>openTx();
+fillPayPicker(id==null?null:d.transactions.find(t=>t.id===id));modal('txModal')}window.openTx=openTx;
+// "Pays a bill or debt?" on a transaction, filled in when the description matches one
+let payTouched=false;
+const pickedTarget=()=>{const[k,id]=$('#tpay').value.split(':');return k?payTarget(k,Number(id)):null};
+function fillPayPicker(x){
+  payTouched=false;
+  const list=x&&(x.billId||x.debtId||x.docId)?[]:payTargets();
+  $('#tpay').innerHTML='<option value="">No</option>'+list.map(t=>`<option value="${t.kind}:${t.id}">${esc(t.name)}${t.dt?' (due '+shortDate(t.dt)+')':''}</option>`).join('');
+  $('#tpay').dataset.has=list.length?'1':'';
+  suggestPay();
+}
+function suggestPay(){
+  const show_=$('#tpay').dataset.has&&$('#ttype').value==='Expense';$('#tpayBox').style.display=show_?'':'none';
+  if(!show_){$('#tpay').value='';return}
+  if(!payTouched&&$('#tid').value===''){
+    const desc=$('#tdesc').value,date=$('#tdate').value,m=desc.trim().length>2&&date?payTargets().filter(t=>sameName(desc,t.name)&&inCycle(date,t)).sort((a,b)=>a.dt-b.dt)[0]:null;
+    $('#tpay').value=m?m.kind+':'+m.id:'';
+  }
+  $('#tpayNote').textContent=$('#tpay').value?'Saving marks it paid everywhere'+(pickedTarget()?.debt?' and lowers the balance.':'.'):'';
+}
+['#tdesc','#tdate','#ttype'].forEach(s=>$(s).addEventListener('input',suggestPay));$('#ttype').addEventListener('change',suggestPay);
+$('#tpay').onchange=()=>{payTouched=true;suggestPay()};$('#quickTx').onclick=()=>openTx();
+const payIt=x=>{const t=x.type==='Expense'&&!x.billId&&!x.debtId&&pickedTarget();if(t){linkPayment(x,t.bill,t.debt);x.linked=true}};
 $('#txform').onsubmit=e=>{e.preventDefault();const id=$('#tid').value,o={date:$('#tdate').value,type:$('#ttype').value,desc:$('#tdesc').value.trim(),cat:$('#tcat').value.trim()||'Other',amount:Number($('#tamt').value)};
-  if(id!==''){const x=d.transactions.find(t=>t.id===Number(id));if(x){const debt=x.debtId&&d.debts.find(q=>q.id===x.debtId);if(debt){const owed=r2(debt.balance+(x.debtPaid??x.amount));x.debtPaid=Math.min(o.amount,owed);debt.balance=r2(owed-x.debtPaid)}Object.assign(x,o)}}else d.transactions.push({id:uid(),...o});save();modal('txModal',false)};
+  if(id!==''){const x=d.transactions.find(t=>t.id===Number(id));if(x){const debt=x.debtId&&d.debts.find(q=>q.id===x.debtId);if(debt){const owed=r2(debt.balance+(x.debtPaid??x.amount));x.debtPaid=Math.min(o.amount,owed);debt.balance=r2(owed-x.debtPaid)}Object.assign(x,o);payIt(x)}}else{const x={id:uid(),...o};d.transactions.push(x);payIt(x)}save();modal('txModal',false)};
 window.delTx=id=>{
   const t=d.transactions.find(x=>x.id===id);if(!t)return;
   const debt=t.debtId&&d.debts.find(q=>q.id===t.debtId),bill=t.billId&&d.bills.find(b=>b.id===t.billId),doc=t.docId&&d.docs.find(x=>x.id===t.docId),pc=d.paychecks.find(p=>p.txId===id);
   const also=[debt&&'add '+money(t.debtPaid??t.amount)+' back to '+debt.name,bill&&'mark the '+bill.name+' bill unpaid',doc&&'mark its document unhandled',pc&&'unlink it from the paycheck record'].filter(Boolean);
   if(!confirm('Delete this transaction?'+(also.length?'\n\nThis will also '+also.join(', and ')+'.':'')))return;
-  if(debt)debt.balance=r2(debt.balance+(t.debtPaid??t.amount));
-  if(bill&&d.billPaid[bill.id]===t.billMonth){if(t.prevPaid)d.billPaid[bill.id]=t.prevPaid;else delete d.billPaid[bill.id]}
+  unlinkPayment(t);
   if(doc){doc.done=false;delete doc.txId}
   if(pc)delete pc.txId;
   d.transactions=d.transactions.filter(x=>x.id!==id);save()};
@@ -904,7 +919,7 @@ function selectCoin(i) {
 
 $('#holdform').onsubmit=e=>{e.preventDefault();let i=$('#hindex').value,s=$('#hsymbol').value.trim().toUpperCase(),o={symbol:s,name:$('#hname').value.trim()||s,qty:Number($('#hqty').value),avg:Number($('#havg').value),coinId:$('#hcoin').value.trim()||MAP[s]||'',price:0,change:0};if($('#hkind').value==='stock'){o.kind='stock';o.ticker=s;o.coinId='';o.image=stockLogo(s)}else if(window.pickedImg&&window.pickedImg.id===o.coinId)o.image=window.pickedImg.url;if(i!==''){const p=d.holdings[i];if(p.symbol===o.symbol&&(p.kind||'')===(o.kind||'')&&(p.coinId||'')===o.coinId){o.image=o.image||p.image||'';o.price=p.price||0;o.change=p.change||0}d.holdings[i]=o}else d.holdings.push(o);save();modal('holdModal',false);refresh()};
 let shownDue='';
-function openDebt(i=''){$('#debtform').reset();$('#dindex').value=i;$('#debtDel').style.display=i!==''?'':'none';shownDue='';let bill=null;if(i!==''){let x=d.debts[i];$('#debtTitle').textContent='Edit '+x.name;$('#dname').value=x.name;$('#dbal').value=x.balance;$('#dapr').value=x.apr;$('#dmin').value=x.min;bill=debtBill(x);const dt=bill?billDue(bill):debtDue(x);shownDue=dt?localISO(dt):bill?'':x.due}else $('#debtTitle').textContent='Add debt';$('#ddue').value=shownDue;$('#ddue').disabled=!!bill;$('#ddueNote').textContent=bill?'The due date comes from your "'+bill.name+'" bill. Change it on the Budget page.':'Optional. It repeats every month on that day.';modal('debtModal')}window.openDebt=openDebt;$('#debtform').onsubmit=e=>{e.preventDefault();let i=$('#dindex').value,o={name:$('#dname').value.trim(),balance:Number($('#dbal').value),apr:Number($('#dapr').value),min:Number($('#dmin').value)};const due=$('#ddue').value;if(!$('#ddue').disabled&&(i===''||due!==shownDue)){o.due=due;o.dueDay=due?Number(due.slice(8)):0}if(i==='')d.debts.push({id:uid(),due:'',dueDay:0,...o});else d.debts[i]={...d.debts[i],...o};save();modal('debtModal',false)};
+function openDebt(i=''){$('#debtform').reset();$('#dindex').value=i;$('#debtDel').style.display=i!==''?'':'none';shownDue='';let bill=null;if(i!==''){let x=d.debts[i];$('#debtTitle').textContent='Edit '+x.name;$('#dname').value=x.name;$('#dbal').value=x.balance;$('#dapr').value=x.apr;$('#dmin').value=x.min;bill=debtBill(x);const dt=bill?billDue(bill):debtDue(x);shownDue=dt?localISO(dt):bill?'':x.due}else $('#debtTitle').textContent='Add debt';$('#ddue').value=shownDue;$('#ddue').disabled=!!bill;$('#ddueNote').textContent=bill?'The due date comes from your "'+bill.name+'" bill. Change it on the Budget page.':'Optional. It repeats every month on that day.';modal('debtModal')}window.openDebt=openDebt;$('#debtform').onsubmit=e=>{e.preventDefault();let i=$('#dindex').value,o={name:$('#dname').value.trim(),balance:Number($('#dbal').value),apr:Number($('#dapr').value),min:Number($('#dmin').value)};const due=$('#ddue').value;if(!$('#ddue').disabled&&(i===''||due!==shownDue)){o.due=due;o.dueDay=due?Number(due.slice(8)):0;if(i!==''&&due&&due.slice(0,7)<=(d.debts[i].paidThrough||'').slice(0,7))o.paidThrough=''}if(i==='')d.debts.push({id:uid(),due:'',dueDay:0,...o});else d.debts[i]={...d.debts[i],...o};save();modal('debtModal',false)};
 function openGoal(i=''){$('#goalform').reset();$('#gindex').value=i;$('#goalDel').style.display=i!==''?'':'none';if(i!==''){let x=d.goals[i];$('#goalTitle').textContent='Edit '+x.name;$('#gname').value=x.name;$('#gtarget').value=x.target;$('#gsaved').value=x.saved}else $('#goalTitle').textContent='Add goal';modal('goalModal')}window.openGoal=openGoal;$('#goalform').onsubmit=e=>{e.preventDefault();let i=$('#gindex').value,o={name:$('#gname').value.trim(),target:Number($('#gtarget').value),saved:Number($('#gsaved').value)};if(i==='')d.goals.push({id:uid(),...o});else d.goals[i]={...d.goals[i],...o};save();modal('goalModal',false)};
 function openBudget(k){$('#bcat').value=k;$('#blabel').textContent=k+' monthly limit';$('#blimit').value=d.budgets[k];modal('budgetModal')}window.openBudget=openBudget;$('#budgetform').onsubmit=e=>{e.preventDefault();d.budgets[$('#bcat').value]=Number($('#blimit').value);save();modal('budgetModal',false)};
 const delHandler=(btn,idEl,arr,msg,modalId)=>$(btn).onclick=()=>{let i=$(idEl).value;if(i!==''&&confirm(msg)){d[arr].splice(Number(i),1);modal(modalId,false);save()}};
@@ -970,18 +985,22 @@ function paidToward(x,month){return d.transactions.reduce((a,t)=>a+(t.debtId===x
 function debtDue(x){
   if(x.balance<=0)return null;
   const b=debtBill(x);if(b)return billDue(b);
-  return x.due?nextMonthly(x.dueDay,x.due,m=>paidToward(x,m)>=(x.min||.01)-.005):null;
+  return x.due?nextMonthly(x.dueDay,x.due,m=>m<=(x.paidThrough||'').slice(0,7)||paidToward(x,m)>=(x.min||.01)-.005):null;
 }
 // Dated debt payments that aren't already listed as a bill.
-function debtDues(){return d.debts.filter(x=>!debtBill(x)).map(x=>{const dt=debtDue(x);return dt&&{name:x.name+' payment',dt,amount:r2(Math.min(x.balance,Math.max(0,x.min-paidToward(x,ym(dt)))))}}).filter(Boolean)}
-function allDues(inRange){return d.bills.flatMap(b=>(inRange?billDates(b,inRange):[billDue(b)].filter(Boolean)).map(dt=>({name:b.name,amount:b.amount,dt}))).concat(debtDues()).sort((a,c)=>a.dt-c.dt)}
+function debtDues(){return d.debts.filter(x=>!debtBill(x)).map(x=>{const dt=debtDue(x);return dt&&{kind:'debt',id:x.id,name:x.name+' payment',dt,amount:r2(Math.min(x.balance,Math.max(0,x.min-paidToward(x,ym(dt)))))}}).filter(Boolean)}
+function allDues(inRange){return d.bills.flatMap(b=>(inRange?billDates(b,inRange):[billDue(b)].filter(Boolean)).map(dt=>({kind:'bill',id:b.id,name:b.name,amount:b.amount,dt}))).concat(debtDues()).sort((a,c)=>a.dt-c.dt)}
 function debtDates(x){
   const dt=debtDue(x),last=d.transactions.filter(t=>t.debtId===x.id).sort((a,b)=>b.date.localeCompare(a.date))[0];
   return (x.balance<=0?'':dt?`<div class="sub ${daysUntil(dt)<0?'redtxt':''}">Next due <b>${fmtDate(dt)}</b> · ${dueText(dt)}</div>`:'<div class="sub">No due date set</div>')+(last?`<div class="sub">Last paid ${money(last.amount)} on ${fmtDate(parseD(last.date))}</div>`:'');
 }
+function lastPaid(b){
+  const when=d.transactions.filter(t=>t.billId===b.id).concat((d.marks||[]).filter(m=>m.billId===b.id)).map(t=>t.date).sort().pop();
+  return when?`<div class="sub">Last paid ${fmtDate(parseD(when))}</div>`:'';
+}
 function renderBills(){
   const rows=d.bills.map((b,i)=>({b,i,dt:billDue(b)})).sort((a,c)=>(a.dt||0)-(c.dt||0));
-  $('#billBody').innerHTML=rows.length?rows.map(({b,i,dt})=>`<tr><td><b>${esc(b.name)}</b></td><td>${money(b.amount)}</td><td>${BILL_FREQ[freqOf(b)][0]}</td><td>${esc(b.cat)}</td><td style="white-space:nowrap">${dt?fmtDate(dt)+'<div class="sub '+(daysUntil(dt)<0?'redtxt':'')+'">'+dueText(dt)+'</div>':freqOf(b)==='once'?'<span class="green">Paid</span>':'—'}</td><td style="white-space:nowrap">${dt?`<button class="btn" onclick="payBill(${b.id})">Mark paid</button> `:''}<button class="btn" onclick="openBill(${i})">Edit</button></td></tr>`).join(''):'<tr><td colspan="6" class="sub">No bills yet.</td></tr>';
+  $('#billBody').innerHTML=rows.length?rows.map(({b,i,dt})=>`<tr><td><b>${esc(b.name)}</b>${lastPaid(b)}</td><td>${money(b.amount)}</td><td>${BILL_FREQ[freqOf(b)][0]}</td><td>${esc(b.cat)}</td><td style="white-space:nowrap">${dt?fmtDate(dt)+'<div class="sub '+(daysUntil(dt)<0?'redtxt':'')+'">'+dueText(dt)+'</div>':freqOf(b)==='once'?'<span class="green">Paid</span>':'—'}</td><td style="white-space:nowrap">${dt?`<button class="btn" onclick="payBill(${b.id})">Mark paid</button> `:''}<button class="btn" onclick="openBill(${i})">Edit</button></td></tr>`).join(''):'<tr><td colspan="6" class="sub">No bills yet.</td></tr>';
 }
 window.openBill=(i='')=>{
   $('#billForm').reset();$('#billIdx').value=i;
@@ -1018,30 +1037,172 @@ function openPay(bill,debt,fromDebt){
   const due=fromDebt&&!bill&&debtDue(debt),left=due?r2(debt.min-paidToward(debt,ym(due))):0;
   $('#payAmt').value=fromDebt?r2(Math.min(left>0?left:debt.min||debt.balance,debt.balance)):bill.amount;
   $('#payDate').value=$('#payDate').max=localISO(new Date());
-  $('#payNote').textContent=fromDebt?'Logs an expense and lowers the '+debt.name+' balance.':'Logs an expense.'+(debt?' It also comes off your '+debt.name+' debt balance.':'');
+  const target=fromDebt?payTarget('debt',debt.id):payTarget('bill',bill.id),amt=Number($('#payAmt').value),found=target&&foundPayment(target);
+  paying.target=target;
+  const mine=target?unlinked().filter(x=>daysUntil(parseD(x.date))>=-45&&(sameName(x.desc,target.name)||Math.abs(x.amount-amt)<.005)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6):[];
+  $('#payHow').innerHTML='<option value="new">Record a new payment</option>'+mine.map(x=>`<option value="tx:${x.id}">Already entered: ${esc(x.desc)} ${money(x.amount)} (${shortDate(parseD(x.date))})</option>`).join('')+(target&&target.dt?'<option value="mark">Already paid, just check it off</option>':'');
+  $('#payHow').value=found&&mine.includes(found)?'tx:'+found.id:'new';
+  payHowChanged();
   modal('payModal');
 }
+function payHowChanged(){
+  const how=$('#payHow').value,fresh=how==='new',{debt,fromDebt}=paying||{};
+  ['Amt','Date'].forEach(k=>{$('#pay'+k+'Box').style.display=fresh?'':'none';$('#pay'+k).disabled=!fresh});
+  $('#payNote').textContent=how==='mark'?'Checks it off everywhere. Nothing is added to Transactions'+(debt?' and the balance stays the same.':'.'):
+    !fresh?'Uses the entry you already have, so nothing is counted twice.'+(debt?' It comes off your '+debt.name+' balance.':''):
+    fromDebt?'Logs an expense and lowers the '+debt.name+' balance.':'Logs an expense.'+(debt?' It also comes off your '+debt.name+' debt balance.':'');
+}
+$('#payHow').onchange=payHowChanged;
 window.payBill=id=>{
   const b=d.bills.find(x=>x.id===id);if(!b||!billDue(b))return;
   openPay(b,d.debts.find(x=>x.balance>0&&x.name.trim().toLowerCase()===b.name.trim().toLowerCase()),false);
 };
 $('#payForm').onsubmit=e=>{
   e.preventDefault();
-  let amount=r2(Number($('#payAmt').value));const date=$('#payDate').value,{bill,debt,fromDebt}=paying||{};
+  const how=$('#payHow').value,done=()=>{paying=null;modal('payModal',false);save()};
+  let amount=r2(Number($('#payAmt').value));const date=$('#payDate').value,{bill,debt,fromDebt,target}=paying||{};
+  if(how==='mark'){if(target&&target.dt){markPaid(target);done()}return}
+  if(how.startsWith('tx:')){
+    const x=d.transactions.find(q=>q.id===Number(how.slice(3)));if(!x||x.billId||x.debtId)return;
+    linkPayment(x,bill&&(!fromDebt||x.amount>=bill.amount)?bill:null,debt);x.linked=true;return done();
+  }
   if(!(amount>0)||!date||!(bill||debt))return;
   if(fromDebt)amount=Math.min(amount,debt.balance);
   // paying a debt that has its own bill also marks the bill paid, if the payment covers it
   const useBill=bill&&billDue(bill)&&(!fromDebt||amount>=bill.amount)?bill:null;
   const t={id:uid(),date,type:'Expense',desc:fromDebt?debt.name+' payment':bill.name,cat:fromDebt?'Debt':bill.cat,amount};
-  if(useBill){const dt=billDue(useBill);t.billId=useBill.id;t.billMonth=localISO(dt);t.prevPaid=d.billPaid[useBill.id]||'';d.billPaid[useBill.id]=localISO(dt)}
-  if(debt){
+  linkPayment(t,useBill,debt);
+  d.transactions.push(t);done();
+};
+
+/* ------------------------------ paid once, known everywhere ------------------------------ */
+d.marks=d.marks||[];
+const GENERIC_WORDS=new Set(['payment','payments','loan','card','credit','bill','insurance','cloud','the','and','for','auto','car','pay','monthly','paid','online','autopay','inc','com']);
+// Does a transaction description look like it is about this bill or debt?
+function sameName(desc,name){
+  const flat=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,''),words=s=>String(s).toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2&&!GENERIC_WORDS.has(w));
+  const a=flat(desc),b=flat(name);if(!a||!b)return false;
+  if(a===b||(b.length>4&&a.includes(b))||words(desc).some(w=>words(name).includes(w)))return true;
+  return /\b(car|auto)\b.*\b(payment|loan|note)\b/i.test(desc)&&!/insurance/i.test(desc+' '+name)&&/\b(car|auto)\b/i.test(name);
+}
+// Something that can be paid: the bill, the debt it also pays down, and when it is next due.
+function payTarget(kind,id){
+  if(kind==='bill'){
+    const bill=d.bills.find(b=>b.id===id),dt=bill&&billDue(bill);if(!dt)return null;
+    const debt=d.debts.find(x=>x.balance>0&&x.name.trim().toLowerCase()===bill.name.trim().toLowerCase());
+    return{kind,id,bill,debt,dt,name:bill.name,every:BILL_FREQ[freqOf(bill)][1]||30};
+  }
+  const debt=d.debts.find(x=>x.id===id);if(!debt||debt.balance<=0)return null;
+  const bill=debtBill(debt);if(bill)return payTarget('bill',bill.id);
+  return{kind,id,bill:null,debt,dt:debtDue(debt),name:debt.name,every:30};
+}
+const payTargets=()=>d.bills.map(b=>payTarget('bill',b.id)).concat(d.debts.filter(x=>!debtBill(x)).map(x=>payTarget('debt',x.id))).filter(Boolean);
+// A payment made shortly before the due date (or late) counts toward it; an older one was for the time before.
+const inCycle=(iso,t)=>!t.dt||(t.dt-parseD(iso))/864e5<(t.every<30?t.every:25);
+const unlinked=()=>d.transactions.filter(x=>x.type==='Expense'&&!x.billId&&!x.debtId&&daysUntil(parseD(x.date))<=0);
+// A transaction already entered that looks like it paid this one
+const foundPayment=t=>unlinked().filter(x=>sameName(x.desc,t.name)&&inCycle(x.date,t)).sort((a,b)=>b.date.localeCompare(a.date))[0]||null;
+// Ties a transaction to what it pays, so every page sees it as paid.
+function linkPayment(t,bill,debt){
+  if(bill){const dt=billDue(bill);if(dt){t.billId=bill.id;t.billMonth=localISO(dt);t.prevPaid=d.billPaid[bill.id]||'';d.billPaid[bill.id]=localISO(dt)}}
+  if(debt&&debt.balance>0){
     const dt=debtBill(debt)?null:debtDue(debt);
     // counts toward the upcoming due date only if paid after the one before it
-    if(dt&&date>localISO(new Date(dt.getFullYear(),dt.getMonth()-1,dt.getDate())))t.debtMonth=ym(dt);
-    t.debtId=debt.id;t.debtPaid=Math.min(amount,debt.balance);debt.balance=r2(debt.balance-t.debtPaid);
+    if(dt&&t.date>localISO(new Date(dt.getFullYear(),dt.getMonth()-1,dt.getDate())))t.debtMonth=ym(dt);
+    t.debtId=debt.id;t.debtPaid=Math.min(t.amount,debt.balance);debt.balance=r2(debt.balance-t.debtPaid);
   }
-  d.transactions.push(t);paying=null;modal('payModal',false);save();
+}
+// Takes a payment back off its bill and debt. The transaction itself stays.
+function unlinkPayment(t){
+  const debt=t.debtId&&d.debts.find(q=>q.id===t.debtId),bill=t.billId&&d.bills.find(b=>b.id===t.billId);
+  if(debt)debt.balance=r2(debt.balance+(t.debtPaid??t.amount));
+  if(bill&&d.billPaid[bill.id]===t.billMonth){if(t.prevPaid)d.billPaid[bill.id]=t.prevPaid;else delete d.billPaid[bill.id]}
+  ['billId','billMonth','prevPaid','debtId','debtPaid','debtMonth','linked'].forEach(k=>delete t[k]);
+}
+// Checks something off without a transaction, for money that is already accounted for.
+function markPaid(t){
+  const m={id:uid(),date:localISO(new Date()),name:t.name,amount:t.bill?t.bill.amount:t.debt.min,key:localISO(t.dt)};
+  if(t.bill){m.billId=t.bill.id;m.prev=d.billPaid[t.bill.id]||'';d.billPaid[t.bill.id]=m.key}
+  else{m.debtId=t.debt.id;m.prev=t.debt.paidThrough||'';t.debt.paidThrough=m.key}
+  d.marks.push(m);
+}
+window.confirmPaid=(kind,id,txId)=>{
+  const t=payTarget(kind,id),x=d.transactions.find(q=>q.id===txId);if(!t||!x||x.billId||x.debtId)return;
+  linkPayment(x,t.bill,t.debt);x.linked=true;save();
 };
+window.undoPaid=(type,id)=>{
+  if(type==='mark'){
+    const m=d.marks.find(x=>x.id===id);if(!m)return;
+    if(m.billId){if(d.billPaid[m.billId]===m.key){if(m.prev)d.billPaid[m.billId]=m.prev;else delete d.billPaid[m.billId]}}
+    else{const x=d.debts.find(q=>q.id===m.debtId);if(x&&x.paidThrough===m.key)x.paidThrough=m.prev}
+    d.marks=d.marks.filter(x=>x!==m);save();return;
+  }
+  const t=d.transactions.find(x=>x.id===id);if(!t)return;
+  // a payment Oswald created is deleted; one you entered yourself is only unticked
+  if(!t.linked)return delTx(id);
+  unlinkPayment(t);save();
+};
+// Everything with a date and an amount owed (bills, debts, saved documents) inside a range of days
+function dueItems(inRange){
+  const taken=new Set(d.bills.concat(d.debts.filter(x=>debtDue(x))).map(x=>x.name.trim().toLowerCase()));
+  return allDues(inRange).filter(x=>inRange(x.dt))
+    .concat(d.docs.filter(x=>x.due&&!x.done&&x.amount>0&&inRange(parseD(x.due))&&!taken.has(String(x.vendor||'').toLowerCase())).map(x=>({kind:'doc',id:x.id,name:x.title||x.name,amount:x.amount,dt:parseD(x.due)})))
+    .sort((a,b)=>a.dt-b.dt);
+}
+
+/* ------------------------------ Home: what this paycheck has to cover ------------------------------ */
+let moreOpen=false;
+const shortDate=dt=>dt.toLocaleDateString(undefined,{month:'short',day:'numeric'});
+const openDue=x=>x.kind==='doc'?`show('vault');openDoc(${x.id})`:`show('${x.kind==='debt'?'debt':'budget'}')`;
+function renderComingUp(){
+  const paydays=upcomingPaydays(3),next=paydays.find(x=>daysUntil(x)>0)||null,days=next?daysUntil(next):14;
+  const items=dueItems(dt=>daysUntil(dt)<=Math.max(30,days+14)),now=items.filter(x=>daysUntil(x.dt)<days),later=items.filter(x=>daysUntil(x.dt)>=days),total=r2(sumBy(now,x=>x.amount));
+  const offered=new Set();
+  const row=x=>{
+    // one "Mark paid" per bill, on its earliest date
+    const key=x.kind+x.id,first=x.kind!=='doc'&&!offered.has(key);offered.add(key);
+    const t=first&&payTarget(x.kind,x.id),found=t&&foundPayment(t),late=daysUntil(x.dt)<0;
+    const btn=x.kind==='doc'?`<button class="btn" onclick="${openDue(x)}">Open</button>`:first?`<button class="btn" onclick="${x.kind==='debt'?'payDebt':'payBill'}(${x.id})">Mark paid</button>`:'';
+    return `<div class="due"><div class="dname link" onclick="${openDue(x)}"><b>${esc(x.name)}</b><span class="sub ${late?'redtxt':''}">${shortDate(x.dt)} · ${dueText(x.dt)}</span></div><b>${money(x.amount)}</b>${btn}</div>`+(found?`<div class="found"><span>Already paid? “${esc(found.desc)}” ${money(found.amount)} on ${shortDate(parseD(found.date))}</span><button class="btn" onclick="confirmPaid('${x.kind}',${x.id},${found.id})">Yes, that's it</button></div>`:'');
+  };
+  const plain=(label,dt,go)=>`<div class="due link" onclick="${go}"><div class="dname"><b>${label}</b><span class="sub">${shortDate(dt)} · ${dueText(dt)}</span></div></div>`;
+
+  // payments made: ticked off here or anywhere else in the app
+  const paid=d.transactions.filter(t=>(t.billId||t.debtId)&&daysUntil(parseD(t.date))>=-30).map(t=>{const src=(t.billId&&d.bills.find(b=>b.id===t.billId))||d.debts.find(x=>x.id===t.debtId);return{type:'tx',id:t.id,date:t.date,name:src?src.name:t.desc,amount:t.amount}})
+    .concat(d.marks.filter(m=>daysUntil(parseD(m.date))>=-30).map(m=>({type:'mark',id:m.id,date:m.date,name:m.name,amount:m.amount}))).sort((a,b)=>b.date.localeCompare(a.date));
+  const period=paydays.length>1?daysUntil(paydays[1])-daysUntil(paydays[0]):14,since=new Date(startOfToday());since.setDate(since.getDate()+(next?days-period:-14));
+  const sinceISO=localISO(since),recent=paid.filter(p=>p.date>=sinceISO);
+
+  // how the total compares with the paycheck it comes out of
+  const checks=d.paychecks.filter(p=>p.date>=sinceISO&&daysUntil(parseD(p.date))<=0),last=[...d.paychecks].sort((a,b)=>b.date.localeCompare(a.date))[0];
+  const pay=checks.length?sumBy(checks,p=>p.net):last?last.net:0;
+  const payLine=!next||!pay||!total?'':total<=pay?`Leaves <b>${money(pay-total)}</b> of your ${money(pay)} ${checks.length?'paycheck':'usual paycheck'}.`:`<span class="redtxt">That is ${money(total-pay)} more than your ${money(pay)} paycheck.</span>`;
+  const cash=stats().cash,short=(d.transactions.length||d.cashStart)&&total>cash?`<div class="sub redtxt">You have ${money(cash)} in cash, so you are ${money(total-cash)} short.</div>`:'';
+  const paidToday=d.paychecks.some(p=>Math.abs(daysUntil(parseD(p.date)))<=2);
+  const payday=paydays[0]&&daysUntil(paydays[0])===0?`<div class="found"><span>${paidToday?'✓ Today’s paycheck is recorded':'Today is payday'}</span>${paidToday?'':`<button class="btn" onclick="$('#addPaycheck').click()">Add paycheck</button>`}</div>`:'';
+
+  const open=d.debts.filter(x=>x.balance>0&&!x.due&&!debtBill(x)),mins=sumBy(open,x=>x.min);
+  const top=now.slice(0,5).map(row).join(''),rest=now.slice(5).map(row).join(''),laterRows=later.map(row).join('');
+  const extras=[];
+  d.docs.forEach(x=>{if(x.due&&!x.done&&!(x.amount>0)&&daysUntil(parseD(x.due))<=30)extras.push({dt:parseD(x.due),html:plain('📄 '+esc(x.title||x.name),parseD(x.due),`show('vault');openDoc(${x.id})`)})});
+  d.plans.forEach(p=>{if(!p.start)return;const dt=parseD(p.start),k=PLAN_TYPES.find(q=>q.n===p.type)||PLAN_TYPES[4];if(daysUntil(dt)>=0&&daysUntil(dt)<=60)extras.push({dt,html:plain(k.i+' '+esc(p.name)+' begins',dt,`show('plans');openPlan(${p.id})`)})});
+  paydays.filter(x=>daysUntil(x)>0).slice(0,2).forEach(dt=>extras.push({dt,html:plain('Payday',dt,"show('paychecks')")}));
+  extras.sort((a,b)=>a.dt-b.dt);
+  const paidRows=paid.map(p=>`<div class="due"><div class="dname"><b class="green">✓ ${esc(p.name)}</b><span class="sub">Paid ${shortDate(parseD(p.date))}${p.type==='mark'?' · checked off':''}</span></div><b>${money(p.amount)}</b><button class="btn" onclick="undoPaid('${p.type}',${p.id})">Undo</button></div>`).join('');
+  const counts=[now.length>5&&(now.length-5)+' more due',later.length&&later.length+' later',paid.length&&paid.length+' paid'].filter(Boolean).join(', ');
+  const more=(rest?'<div class="dhead">Also due before payday</div>'+rest:'')+(laterRows||extras.length?'<div class="dhead">Later</div>'+laterRows+extras.map(e=>e.html).join(''):'')+(paidRows?'<div class="dhead">Paid in the last 30 days</div>'+paidRows:'');
+
+  const nothing=!d.bills.length&&!d.debts.length&&!items.length&&!next;
+  $('#comingUp').innerHTML=nothing?'<div class="sub">No bills yet. Add one with + Add bill, and your pay schedule under Paychecks.</div>':
+    payday+
+    `<div class="label">${next?'Set aside from this paycheck':'Due in the next 2 weeks'}</div><div class="value">${money(total)}</div>`+
+    `<div class="sub">${now.length?`${now.length} payment${now.length>1?'s':''} due`:'Nothing due'}${next?` before your next payday, ${shortDate(next)} (${dueText(next)}).`:'. Set a pay schedule under Paychecks to plan by paycheck.'}</div>`+
+    (payLine?`<div class="sub">${payLine}</div>`:'')+short+
+    (recent.length?`<div class="sub green">✓ Already paid: ${recent.slice(0,3).map(p=>esc(p.name)).join(', ')}${recent.length>3?` and ${recent.length-3} more`:''}</div>`:'')+
+    (top?`<div style="margin-top:10px">${top}</div>`:'')+
+    (mins?`<div class="sub link" onclick="show('debt')">Plus ${money(mins)} in debt minimums with no due date. Add one under Debt.</div>`:'')+
+    (more?`<details id="moreDue"${moreOpen?' open':''} ontoggle="moreOpen=this.open"><summary>Show more${counts?' ('+counts+')':''}</summary>${more}</details>`:'');
+}
 /* SPENDING CHARTS */
 function renderCharts(){
   const cats={};
@@ -1693,7 +1854,7 @@ const setAside=()=>sumBy(d.goals,g=>Math.max(0,g.saved||0))+sumBy(d.plans.filter
 function safeToSpend(){
   const next=upcomingPaydays(3).find(x=>daysUntil(x)>0);if(!next)return null;
   const days=daysUntil(next),before=dt=>dt&&daysUntil(dt)<days;
-  const bills=sumBy(allDues(before).filter(x=>before(x.dt)),x=>x.amount)+sumBy(d.docs.filter(x=>x.due&&!x.done&&x.amount>0&&before(parseD(x.due))&&!d.bills.some(b=>b.name.toLowerCase()===String(x.vendor||'').toLowerCase())),x=>x.amount);
+  const bills=sumBy(dueItems(before),x=>x.amount);
   const after=stats().cash-bills;
   return{payday:localISO(next),days,bills:r2(bills),afterBills:r2(after),perDay:r2(Math.max(0,after-setAside())/days)};
 }
@@ -1713,7 +1874,7 @@ function renderTx(){
   const q=txFilter.q.toLowerCase(),rows=d.transactions.filter(t=>(!q||(t.desc+' '+t.cat).toLowerCase().includes(q))&&(!txFilter.month||t.date.startsWith(txFilter.month))&&(!txFilter.cat||t.cat.toLowerCase()===txFilter.cat.toLowerCase())&&(!txFilter.type||t.type===txFilter.type)).sort((a,b)=>b.date.localeCompare(a.date));
   const inc=sumBy(rows.filter(t=>t.type==='Income'),t=>t.amount),out=sumBy(rows.filter(t=>t.type==='Expense'),t=>t.amount);
   $('#txSum').textContent=d.transactions.length?`${rows.length} of ${d.transactions.length} shown · ${money(inc)} in · ${money(out)} out`:'';
-  $('#txbody').innerHTML=rows.length?rows.map(x=>`<tr><td>${x.date}</td><td>${esc(x.desc)}</td><td>${esc(x.cat)}</td><td>${x.type}</td><td class="${x.type==='Income'?'green':''}">${x.type==='Income'?'+':'−'}${money(x.amount)}</td><td style="white-space:nowrap"><button class="btn" onclick="openTx(${x.id})">Edit</button> <button class="btn red" onclick="delTx(${x.id})">Delete</button></td></tr>`).join(''):`<tr><td colspan="6"><div class="empty">${d.transactions.length?'Nothing matches those filters.':'No transactions yet.'}</div></td></tr>`;
+  $('#txbody').innerHTML=rows.length?rows.map(x=>`<tr><td>${x.date}</td><td>${esc(x.desc)}${x.billId||x.debtId?`<div class="sub green">✓ Paid ${esc(((x.billId&&d.bills.find(b=>b.id===x.billId))||d.debts.find(q=>q.id===x.debtId)||{}).name||'a bill')}</div>`:''}</td><td>${esc(x.cat)}</td><td>${x.type}</td><td class="${x.type==='Income'?'green':''}">${x.type==='Income'?'+':'−'}${money(x.amount)}</td><td style="white-space:nowrap"><button class="btn" onclick="openTx(${x.id})">Edit</button> <button class="btn red" onclick="delTx(${x.id})">Delete</button></td></tr>`).join(''):`<tr><td colspan="6"><div class="empty">${d.transactions.length?'Nothing matches those filters.':'No transactions yet.'}</div></td></tr>`;
 }
 $('#txSearch').oninput=()=>{txFilter.q=$('#txSearch').value.trim();renderTx()};
 $('#txMonth').onchange=()=>{txFilter.month=$('#txMonth').value;renderTx()};
@@ -1727,7 +1888,8 @@ function renderHome(){
   const s=stats(),aside=setAside();
   $('#setAside').textContent=aside>0?money(aside)+' of it is set aside for plans & goals':'';
   const sf=safeToSpend();
-  $('#safeSpend').innerHTML=sf?`<div class="link" onclick="askOswald('What can I spend per day?')" style="margin-top:14px;padding:12px 0 0;border-top:1px solid var(--line2)"><div class="label">Cash after bills due before then</div><div class="value ${sf.afterBills<0?'redtxt':''}" style="font-size:22px">${money(sf.afterBills)}</div><div class="sub">${money(sf.bills)} in bills and debt payments · about <b>${money(sf.perDay)}</b> a day for ${sf.days} day${sf.days>1?'s':''}</div></div>`:'';
+  renderComingUp();
+  $('#safeSpend').innerHTML=sf?`<div class="link" onclick="askOswald('What can I spend per day?')" style="margin-top:14px;padding:12px 0 0;border-top:1px solid var(--line2)"><div class="label">Cash after bills due before ${shortDate(parseD(sf.payday))}</div><div class="value ${sf.afterBills<0?'redtxt':''}" style="font-size:22px">${money(sf.afterBills)}</div><div class="sub">${money(sf.bills)} in bills and debt payments · about <b>${money(sf.perDay)}</b> a day for ${sf.days} day${sf.days>1?'s':''}</div></div>`:'';
   const empty=!d.transactions.length&&!d.bills.length&&!d.debts.length&&!d.holdings.length;
   const notes=empty?[]:insights().slice(0,4);
   $('#noticed').innerHTML=notes.length?notes.map(t=>{const[v,l]=insightPage(t);return `<div class="notice link" onclick="show('${v}')"><span>${md(t)}</span><em>${l} →</em></div>`}).join(''):`<div class="sub">${empty?'Add a few transactions, bills or debts and Oswald will point out what matters.':'Nothing needs your attention right now.'}</div>`;
